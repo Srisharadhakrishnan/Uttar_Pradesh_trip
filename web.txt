@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crystal Aura Resort | Uttar Pradesh</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(to bottom, #eef3f7, #dfe9f3);
+}
+
+/* HEADER WITH MOUNTAIN IMAGE */
+.header {
+  position: relative;
+  height: 420px;
+  background-image: url("https://images.unsplash.com/photo-1548013146-72479768bada");
+  background-size: cover;
+  background-position: center;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+  padding-top: 110px;
+}
+
+.header-content h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.header-content p {
+  font-size: 18px;
+  margin: 5px 0;
+  opacity: 0.95;
+}
+
+/* MAIN CONTAINER */
+.main {
+  max-width: 1000px;
+  margin: -120px auto 40px;
+  padding: 20px;
+}
+
+/* GLASS CARD */
+.card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* FORM */
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ROOMS */
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.room {
+  background: #f8f9fb;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.room img {
+  width: 100%;
+  height: 140px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.room p {
+  margin: 8px 0 5px;
+  font-weight: 600;
+}
+
+/* BUTTON */
+button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2e8b57;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #256f47;
+}
+
+/* RESULT */
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #eef3f7;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-content">
+    <h1>Crystal Aura Resort</h1>
+    <p>Luxury Stay Amid Beauty of Heartland of India</p>
+    <p>Experience Peace • Nature • Comfort in Uttar Pradesh</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="card">
+
+    <h2>Trip Details</h2>
+
+    <label>Number of Days</label>
+    <input type="number" id="days">
+
+    <label>Number of Persons</label>
+    <input type="number" id="persons">
+
+    <label>Departure City</label>
+    <select id="city">
+      <option value="1">CBE</option>
+      <option value="2">Chennai</option>
+    </select>
+
+    <label>Travel Mode</label>
+    <select id="travel">
+      <option value="1">Bus</option>
+      <option value="2">Train</option>
+      <option value="3">Flight</option>
+    </select>
+
+    <h2>Room Selection</h2>
+
+    <div class="rooms">
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39">
+        <p>Standard Room</p>
+        <small>2 Persons</small>
+        <input type="number" id="standard">
+      </div>
+
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+        <p>Deluxe Room</p>
+        <small>3 Persons</small>
+        <input type="number" id="deluxe">
+      </div>
+
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427">
+        <p>Studio Room</p>
+        <small>5 Persons</small>
+        <input type="number" id="studio">
+      </div>
+
+      <div class="room">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+        <p>Suite Room</p>
+        <small>8 Persons</small>
+        <input type="number" id="suite">
+      </div>
+    </div>
+
+    <button onclick="calculate()">Calculate Budget</button>
+    <div id="result"></div>
+
+  </div>
+</div>
+
+<footer>
+© 2025 Crystal Aura Resort • Uttar Pradesh
+</footer>
+
+<script>
+function calculate() {
+  let days = Number(daysInput.value);
+  let persons = Number(personsInput.value);
+  let city = Number(citySelect.value);
+  let travel = Number(travelSelect.value);
+
+  let standard = Number(standardInput.value);
+  let deluxe = Number(deluxeInput.value);
+  let studio = Number(studioInput.value);
+  let suite = Number(suiteInput.value);
+
+  let travelCost = 0;
+
+  if (city === 1) {
+    if (travel === 1) travelCost = persons * 5000 * 2;
+    if (travel === 2) travelCost = persons * 4000 * 2;
+    if (travel === 3) travelCost = persons * 15000 * 2;
+  }
+
+  if (city === 2) {
+    if (travel === 1 || travel === 2) travelCost = persons * 3000 * 2;
+    if (travel === 3) travelCost = persons * 13000 * 2;
+  }
+
+  let capacity = standard*2 + deluxe*3 + studio*5 + suite*8;
+  if (capacity < persons) {
+    result.innerHTML = "<b>Selected rooms cannot accommodate all guests.</b>";
+    return;
+  }
+
+  let stayCost = days * (standard*2000 + deluxe*3000 + studio*4500 + suite*6000);
+  let foodCost = persons * days * 500;
+  let siteCost = persons * days * 400;
+
+  let total = travelCost + stayCost + foodCost + siteCost;
+
+  result.innerHTML = `
+    <b>Cost Breakdown</b><br><br>
+    Travel: ₹${travelCost}<br>
+    Stay: ₹${stayCost}<br>
+    Food: ₹${foodCost}<br>
+    Site Visits: ₹${siteCost}<br>
+    <hr><b>Total: ₹${total}</b>
+  `;
+}
+
+const daysInput = document.getElementById("days");
+const personsInput = document.getElementById("persons");
+const citySelect = document.getElementById("city");
+const travelSelect = document.getElementById("travel");
+const standardInput = document.getElementById("standard");
+const deluxeInput = document.getElementById("deluxe");
+const studioInput = document.getElementById("studio");
+const suiteInput = document.getElementById("suite");
+const result = document.getElementById("result");
+</script>
+
+</body>
+</html>
